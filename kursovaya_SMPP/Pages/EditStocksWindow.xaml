@@ -1,0 +1,39 @@
+﻿<Window x:Class="kursovaya_SMPP.Pages.EditStocksWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kursovaya_SMPP.Pages"
+        mc:Ignorable="d"
+        Title="EditStocksWindow" Height="500" Width="500">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="100"></RowDefinition>
+        </Grid.RowDefinitions>
+
+
+        <StackPanel Grid.Row="1" Orientation="Vertical" VerticalAlignment="Center">
+            <TextBlock Name="item" Style="{StaticResource MainTopText}" Foreground="Black"></TextBlock>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,20,0">
+                <TextBlock Text="Склад:" Width="97" Style="{StaticResource TextBlockForBoxes}"></TextBlock>
+                <ComboBox Name="warehouseInput" Style="{StaticResource ComboBoxStyle}" Margin="10,0,0,0">
+                    <ComboBoxItem Content="Склад-200"></ComboBoxItem>
+                    <ComboBoxItem Content="Склад-227"></ComboBoxItem>
+                    <ComboBoxItem Content="Склад-287"></ComboBoxItem>
+                    <ComboBoxItem Content="Склад-262"></ComboBoxItem>
+                    <ComboBoxItem Content="Склад-230"></ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"  Margin="0,10,23,0">
+                <TextBlock Text="Кол-во:" Width="101" Style="{StaticResource TextBlockForBoxes}"></TextBlock>
+                <TextBox Name="quantInput" Style="{StaticResource TextBoxInput}" Margin="10,0,0,0"></TextBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Name="editRowU" Content="Изменить" Style="{StaticResource MenuButton}" Margin="0,0,5,0" Click="editRowU_Click" ></Button>
+                <Button Name="backBtn" Content="Отмена" Style="{StaticResource MenuButton}" Click="backBtn_Click"></Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

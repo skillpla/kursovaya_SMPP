@@ -1,0 +1,63 @@
+﻿<Page x:Class="kursovaya_SMPP.Pages.AdminsTablesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:kursovaya_SMPP.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AdminsTablesPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="100"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" >
+            <Button Name="tableUsers"  Content="Users" Style="{StaticResource MenuButton}" Click="tableUsers_Click"></Button>
+            <Button Name="tableAdmins" Content="Admins" Style="{StaticResource MenuButton}" Click="tableAdmins_Click"></Button>
+            <Button Name="tableProducts" Content="Товары" Style="{StaticResource MenuButton}" Click="tableProducts_Click"></Button>
+            <Button Name="tableSpecifications" Content="Спецификация" Style="{StaticResource MenuButton}" Click="tableSpecifications_Click"></Button>
+            <Button Name="tableStock" Content="Запас" Style="{StaticResource MenuButton}" Click="tableStock_Click"></Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <DataGrid x:Name="dg" AutoGenerateColumns="True" Height="430" Width="800"  SelectionMode="Single" SelectionUnit="FullRow"  ></DataGrid>
+        </StackPanel>
+        
+        <Border BorderThickness="0" Background="#FF2C3869" Grid.Row="2"></Border>
+        
+        <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
+            <StackPanel Orientation="Vertical" Margin="0,0,10,0">
+                <ComboBox Name="searchCombobox" Style="{StaticResource ComboBoxStyle}" Margin="0,0,0,10">
+                    <ComboBoxItem Name="firstNameSearch"  Content="По имени"></ComboBoxItem>
+                    <ComboBoxItem  Name="lastNameSearch" Content="По фамилии"></ComboBoxItem>
+                    <ComboBoxItem  Name="loginSearch" Content="По логину"></ComboBoxItem>
+                    <ComboBoxItem  Name="emailSearch" Content="По email"></ComboBoxItem>
+                    <ComboBoxItem  Name="nameProductSearch" Content="По названию"></ComboBoxItem>
+                    <ComboBoxItem  Name="idProductSearch" Content="По товару"></ComboBoxItem>
+                    <ComboBoxItem  Name="adressSearch" Content="По адресу"></ComboBoxItem>
+                   
+                </ComboBox>
+                <TextBox x:Name="searchBox" Style="{StaticResource TextBoxInput}"></TextBox>
+            </StackPanel>
+            
+            <Button x:Name="seachButton" Content="Поиск" Style="{StaticResource MenuButton}" Width="100" Click="seachButton_Click"></Button>
+            <Button Name="addRow"  Content="Добавить" Style="{StaticResource MenuButton}" Margin="10,0,0,0" Click="addRow_Click"></Button>
+            <Button Name="editRow" Content="Изменить" Style="{StaticResource MenuButton}" Margin="10,0,10,0" Click="editRow_Click"></Button>
+            <Button Name="deleteRow" Content="Удалить" Style="{StaticResource MenuButton}" Click="deleteRow_Click"></Button>
+        </StackPanel>
+
+        <Canvas Grid.Row="1">
+            <StackPanel Orientation="Vertical"  Canvas.Left="-150">
+                <Button Name="adminsTables" Content="Таблицы" Style="{StaticResource MenuButton}" Click="adminsTables_Click"></Button>
+                <Button Name="adminsOrders" Content="Заявки" Style="{StaticResource MenuButton}" Click="adminsOrders_Click"></Button>
+                <Button Name="historyOrders" Content="История" Style="{StaticResource MenuButton}" Click="historyOrders_Click"></Button>
+                <Button Name="result" Content="Отчёт" Style="{StaticResource MenuButton}" Click="result_Click" ></Button>
+                <Button Name="logOut" Content="Выйти" Style="{StaticResource MenuButton}" Click="logOut_Click"></Button>
+            </StackPanel>
+        </Canvas>
+    </Grid>
+</Page>
